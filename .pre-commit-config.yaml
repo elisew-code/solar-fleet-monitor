@@ -1,0 +1,16 @@
+repos:
+  - repo: local # use the one managed by uv.
+    hooks:
+      # run the linter.
+      - id: ruff-check
+        name: ruff check
+        entry: uv run --locked ruff check # --fix (remove, use checks while learning)
+        language: system
+        types_or: [python, pyi]
+      
+      # runs the formatter.
+      - id: ruff-format
+        name: ruff format
+        entry: uv run --locked ruff format --check # check specified so doesnt modify lines
+        language: system
+        types_or: [python, pyi]
